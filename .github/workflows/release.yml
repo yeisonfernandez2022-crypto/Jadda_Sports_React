@@ -1,0 +1,213 @@
+name: Release - JADDA SPORTS
+
+# Propuesta S07. Se activa al publicar un tag vX.Y.Z.
+# NO se ha ejecutado todavía. Antes de usarlo:
+#   1) configurar el secreto RENDER_DEPLOY_HOOK_URL;
+#   2) crear el environment "produccion" con aprobación manual si se desea;
+#   3) decidir si Render usará la imagen de GHCR o seguirá reconstruyendo desde
+#      el commit (hoy reconstruye: no se promueve el mismo digest).
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión X.Y.Z (sin la v)"
+        required: true
+        type: string
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  NODE_VERSION: "22"
+  PNPM_VERSION: "12"
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: ${{ github.repository_owner }}/jadda-sports
+
+jobs:
+  verificar:
+    name: Verificar versión y pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          fetch-depth: 0
+
+      - name: Validar versión y pertenencia a main
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            RAW="${{ inputs.version }}"
+          else
+            RAW="${GITHUB_REF_NAME}"
+          fi
+          VERSION="${RAW#v}"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Versión inválida: '$VERSION'. Usa X.Y.Z."
+            exit 1
+          fi
+          git fetch origin main --depth=1
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::El commit $GITHUB_SHA no pertenece a main; no se publica."
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "Versión validada: $VERSION"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@9fd676a19091d4595eefd76e4bd31c97133911f1 # v4.2.0
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: |
+            backend/pnpm-lock.yaml
+            frontend/pnpm-lock.yaml
+
+      - name: Instalar dependencias
+        run: |
+          pnpm --prefix backend install --frozen-lockfile
+          pnpm --prefix frontend install --frozen-lockfile
+
+      - name: Enlazar tests a node_modules
+        run: |
+          ln -s "$(pwd)/backend/node_modules" "$(pwd)/tests/backend/node_modules"
+          ln -s "$(pwd)/frontend/node_modules" "$(pwd)/tests/frontend/node_modules"
+
+      - name: TypeScript y lint
+        run: |
+          pnpm --prefix frontend exec tsc -b
+          pnpm --prefix frontend run typecheck:tests
+          pnpm --prefix frontend lint
+
+      - name: Pruebas backend
+        run: pnpm --prefix backend test
+
+      - name: Pruebas frontend
+        run: pnpm --prefix frontend test
+
+      - name: Build del SPA
+        run: pnpm --prefix frontend build
+
+  publicar:
+    name: Publicar imágenes en GHCR
+    needs: verificar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+
+      - name: Calcular versión
+        id: version
+        shell: bash
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            RAW="${{ inputs.version }}"
+          else
+            RAW="${GITHUB_REF_NAME}"
+          fi
+          echo "value=${RAW#v}" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+
+      - name: Login GHCR
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build y push backend
+        id: backend
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: backend
+          file: Dockerfile.prod
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}-backend:${{ steps.version.outputs.value }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}-backend:sha-${{ steps.version.outputs.sha }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.version.outputs.value }}
+
+      - name: Build y push frontend
+        id: frontend
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: frontend
+          file: frontend/Dockerfile.prod
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}-frontend:${{ steps.version.outputs.value }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}-frontend:sha-${{ steps.version.outputs.sha }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.version.outputs.value }}
+
+      - name: Resumen de imágenes
+        run: |
+          echo "Backend:  ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}-backend:${{ steps.version.outputs.value }}"
+          echo "Frontend: ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}-frontend:${{ steps.version.outputs.value }}"
+          echo "Digest backend:  ${{ steps.backend.outputs.digest }}"
+          echo "Digest frontend: ${{ steps.frontend.outputs.digest }}"
+
+  desplegar:
+    name: Desplegar en Render y verificar
+    needs: publicar
+    runs-on: ubuntu-latest
+    environment: produccion
+    steps:
+      - name: Disparar deploy de Render
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RENDER_DEPLOY_HOOK_URL:-}" ]; then
+            echo "::error::Falta el secreto RENDER_DEPLOY_HOOK_URL."
+            exit 1
+          fi
+          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL" >/dev/null
+          echo "Deploy disparado. Render reconstruye desde el commit; el digest de GHCR no se promueve."
+
+      - name: Esperar salud y smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          FRONT="https://jadda-frontend.onrender.com/"
+          API="https://jadda-backend.onrender.com"
+          ok=0
+          for i in $(seq 1 40); do
+            code=$(curl -L -sS -o /dev/null -w '%{http_code}' --max-time 120 "$FRONT" || true)
+            health=$(curl -sS --max-time 120 "$API/health" || true)
+            apihealth=$(curl -sS --max-time 120 "$API/api/health" || true)
+            if [ "$code" = "200" ] && echo "$health" | grep -q '"ok":true' && echo "$apihealth" | grep -q '"bd":"ok"'; then
+              ok=1
+              break
+            fi
+            echo "Intento $i: frontend=$code; /health=$health; /api/health=$apihealth"
+            sleep 15
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::La producción no quedó sana en el tiempo máximo."
+            exit 1
+          fi
+          curl -fsS --max-time 120 "$API/api/productos?limit=1" >/dev/null
+          echo "Smoke OK: frontend, /health, /api/health y /api/productos."

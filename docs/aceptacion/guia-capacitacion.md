@@ -5,13 +5,18 @@
 
 ---
 
-## 1. Sesiones programadas
+## 1. Sesiones planificadas (no ejecutadas a 2026-12-01)
 
 | Sesión | Rol | Duración | Contenido central |
 |--------|-----|----------|-------------------|
 | 1 | Cliente final | 45 min | Registro/ingreso, compra completa, seguimiento de pedidos, devoluciones, retos |
 | 2 | Vendedor | 30 min | Solicitud de cuenta, publicación de productos, gestión de ventas |
 | 3 | Administrador | 60 min | Órdenes, productos y aprobaciones, usuarios, devoluciones, retos, reportes, operación (backup) |
+| 4 | Operaciones / soporte | 45 min | Respaldo cifrado, restauración de prueba, diagnóstico de `/health` y runbooks |
+
+> **Estado:** estas sesiones son el plan de capacitación. No se ejecutaron con participantes
+> externos antes del corte del 2026-12-01; no hay lista de asistencia ni evaluación diligenciada.
+> Los materiales de apoyo están en `docs/ayuda/` y `docs/runbooks/`.
 
 ## 2. Preparación previa (checklist del desarrollador)
 
@@ -44,6 +49,12 @@
 6. Reportes y newsletter manual (5')
 7. **Operación**: ejecutar backup, verificar log, qué hacer ante problemas comunes (5')
 
+### Sesión 4 — Operaciones / soporte (45 min)
+1. Respaldo cifrado: `node scripts/respaldar-cifrado.mjs`, passphrase externa y verificación SHA-256 (15')
+2. Restauración de prueba en BD aparte con `node scripts/verificar-restauracion.mjs`; cuándo no tocar la BD activa (10')
+3. Diagnóstico de `/health` y `/api/health`; cold start de Render y falso positivo (10')
+4. Runbooks: [`salud-en-rojo.md`](../runbooks/salud-en-rojo.md) y [`respaldo-no-ejecutado.md`](../runbooks/respaldo-no-ejecutado.md) (10')
+
 ## 4. Metodología
 
 - Demostración guiada + práctica inmediata: cada participante repite las acciones clave en su propio rol.
@@ -58,6 +69,7 @@ Al finalizar cada sesión, el participante realiza sin ayuda:
 | ____________ | Ej.: comprar y descargar factura | ☐ Sí ☐ Con apoyo | |
 | ____________ | Ej.: publicar un producto como vendedor | ☐ Sí ☐ Con apoyo | |
 | ____________ | Ej.: procesar una devolución como admin | ☐ Sí ☐ Con apoyo | |
+| ____________ | Ej.: ejecutar un respaldo cifrado y una restauración de prueba | ☐ Sí ☐ Con apoyo | |
 
 ## 6. Cierre
 

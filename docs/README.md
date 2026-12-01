@@ -43,10 +43,16 @@
 - [Estrategia de Pruebas (formato bootcamp)](estrategia-pruebas.md) — 7 secciones ≤2 páginas para la sustentación, con enlaces al CI y cifras comprobables
 
 ### Implantación (Despliegue e Infraestructura)
-- [**Plan de Implantación (maestro por semanas)**](implantacion/plan-implantacion.md) — Plan completo v1.0: mapa semana↔entregable, §1–§10 cerrados con evidencia (smoke público, matriz de cuentas, rollback de BD, UAT y acta)
+- [**Plan de Implantación (maestro por semanas)**](implantacion/plan-implantacion.md) — **Plan v1.1 (2026-12-01)**: mapa semana↔entregable, §1–§10 documentados con evidencia y **brechas declaradas** (gate cruzado no ejecutado, TiDB sin `jadda_app`, MySQL 8.0 EOL)
 - [Entregable S01 — Ficha Técnica](entregables/entregable-s01-ficha-tecnica.md) — Semana 1 (CE-1, CE-2): inventario, requisitos y verificación con script
 - [Entregable S02 - Planes](entregables/entregable-s02-planes.md) - Semana 2 (CE-3, CE-4): migración, respaldo (RPO 24h/RTO 1h) e instalación con evidencia real
 - [Entregable S03 - Hosting y Dominio](entregables/entregable-s03-hosting-dominio.md) - Semana 3 (CE-1): hosting propio justificado, dominio `jaddasports.com` + DNS, reverse proxy Caddy (`deploy/Caddyfile`) y HTTPS con evidencia real (`tls internal` + `curl --resolve`)
+- [Entregable S04 - Procedimiento de Despliegue](entregables/entregable-s04-procedimiento-despliegue.md) — Semana 4: instalación y gate Docker
+- [Entregable S05 - Configuración y Verificación](entregables/entregable-s05-configuracion-y-verificacion.md) — Semana 5: variables, CORS, arranque y smoke
+- [Entregable S06 - Seguridad y Respaldo](entregables/entregable-s06-seguridad-y-respaldo.md) — Semana 6: cuentas/roles, privilegios MySQL probados, secretos y **respaldo cifrado + restauración 38/38**
+- [Entregable S07 - Pipeline y Monitoreo](entregables/entregable-s07-pipeline-y-monitoreo.md) — Semana 7: CI `46714668799`, release/uptime propuestos y rollback
+- [Entregable S08 - Mantenimiento, Soporte y Capacitación](entregables/entregable-s08-mantenimiento-soporte-y-capacitacion.md) — Semana 8: calendario, EOL, Dependabot, soporte N0–N3 y runbooks
+- [Entregable S09 - Aceptación y Entrega](entregables/entregable-s09-aceptacion-y-entrega.md) — Semana 9: consolidación, UAT 38 (37+1), acta y **gate cruzado no ejecutado**
 - [01 · Preparación de la Plataforma](implantacion/01-preparacion-plataforma.md) — Requisitos HW/SW verificados contra el servidor real
 - [02 · Plan de Migración y Respaldos](implantacion/02-plan-migracion-respaldos.md) — Estrategia de migración + backups diarios con restauración probada
 - [03 · Guía de Despliegue](implantacion/03-guia-despliegue.md) — Publicación local/LAN (Docker) como referencia y rollback; la producción pública corre en Render + TiDB Cloud
@@ -57,8 +63,14 @@
 - [Purga de media del historial git](auditoria/purga-media-filter-repo.md) — **EJECUTADA (2026-10-22)** con `git filter-repo`: pack 94,56 → 3,77 MiB
 - [Pasarela de pagos Wompi (sandbox)](auditoria/pasarela-pagos-plan.md) — **EJECUTADA (2026-10-24)**: `PENDIENTE_PAGO + /api/pagos (config · pagar · estado · webhook HTTPS)` + llaves sandbox + §5 con convenciones y evidencia
 - [Estado de la documentación por archivo](auditoria/estado-documentacion.md) — Inventario histórico al 2026-10-24 + **§13 corte vigente 2026-11-27**: 215 archivos `.md`, documentos del cierre y ruling de limpieza
-- Scripts operativos Windows: `scripts/backup.ps1` · `scripts/restaurar-backup.ps1` · `scripts/mediciones-rnf.ps1` · `scripts/sql/usuarios-produccion.sql`
+- Scripts operativos Windows: `scripts/backup.ps1` · `scripts/restaurar-backup.ps1` · `scripts/mediciones-rnf.ps1` · `scripts/sql/usuarios-produccion.sql` · **`scripts/respaldar-cifrado.mjs`** · **`scripts/verificar-restauracion.mjs`** · **`scripts/verificar-privilegios.mjs`**
 - Scripts operativos Linux (VM Oracle, guía 06 §12-§17): `scripts/desplegar-prod.sh` (despliegue idempotente) · `scripts/respaldar.sh` (`RETENER_DIAS`) · `scripts/restaurar.sh` · `scripts/verificar-restauracion.sh` · `scripts/verificar-requisitos.sh` (sección 8 = producción)
+
+### Operación, runbooks y ayuda
+- [Runbooks operativos](runbooks/README.md) — salud en rojo y respaldo no ejecutado, con comandos y criterios de cierre
+- [Guía rápida](ayuda/guia-rapida.md) — compra, pedido, devolución, vendedor y admin en 5 minutos
+- [Preguntas frecuentes](ayuda/preguntas-frecuentes.md) — cuenta, pagos, envíos, devoluciones, retos, móvil y soporte
+- [Anexo operativo al acta](aceptacion/anexo-operativo-entrega.md) — evidencia posterior a la firma; **no modifica el acta**
 
 ### Manuales
 - [Manual de Instalación](manuales/manual-instalacion.md) — Paso a paso para el instalador técnico
