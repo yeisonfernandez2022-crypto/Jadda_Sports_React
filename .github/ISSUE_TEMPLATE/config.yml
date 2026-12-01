@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Guía rápida de uso
+    url: https://github.com/yeisonfernandez2022-crypto/Jadda_Sports_React/blob/main/docs/ayuda/guia-rapida.md
+    about: Compra, pedido, devolución, vendedor y administración en 5 minutos.
+  - name: Preguntas frecuentes
+    url: https://github.com/yeisonfernandez2022-crypto/Jadda_Sports_React/blob/main/docs/ayuda/preguntas-frecuentes.md
+    about: Respuestas a dudas de cuenta, pagos, envíos, devoluciones, retos y móvil.
+  - name: Plan de implantación y runbooks
+    url: https://github.com/yeisonfernandez2022-crypto/Jadda_Sports_React/blob/main/docs/implantacion/plan-implantacion.md
+    about: Operación, respaldo, despliegue y soporte.

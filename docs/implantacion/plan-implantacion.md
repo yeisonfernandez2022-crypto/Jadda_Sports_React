@@ -9,8 +9,15 @@ Solo datos sintéticos: nada de IPs, usuarios ni contraseñas reales. -->
 |---|---|
 | Proyecto | JADDA SPORTS — plataforma e-commerce de artículos deportivos con marketplace de vendedores |
 | Equipo | Equipo de Desarrollo JADDA Sports |
-| Versión del plan | v1.0 (cierre 2026-11-27: evidencia S01–S09 + smoke público + UAT) |
-| Fecha | 2026-11-27 |
+| Versión del plan | **v1.1** (2026-12-01: enlaces S06–S09, respaldo cifrado, CI `46714668799` y brechas declaradas) |
+| Fecha | 2026-12-01 |
+
+### Registro de cambios
+
+| Versión | Fecha | Cambios |
+|---|---|---|
+| 1.0 | 2026-11-27 | Consolidación de las secciones 1–9; smoke público; UAT de 38 casos; acta electrónica |
+| **1.1** | **2026-12-01** | Se enlazan los entregables S06–S09 del bootcamp; se agrega el respaldo cifrado y la restauración del 2026-12-01; se actualiza el run de CI; se declaran EOL, deuda móvil y gate cruzado no ejecutado. **El acta firmada no se modifica.** |
 
 ## Resumen de fases 5–10
 
@@ -18,10 +25,10 @@ Solo datos sintéticos: nada de IPs, usuarios ni contraseñas reales. -->
 |---|---|---|
 | 5. Instalación y despliegue | Instalación local, gate Docker y **smoke público** verificados | [S04 §Estado Docker](../entregables-asesoria/entregable-s04-sprint-3-review.md) · [S09 §1](../entregables-asesoria/entregable-s09-cierre-final.md) · §5.2 |
 | 6. Configuración y verificación | Integración, CORS, variables, orden de arranque y smoke verificados; inventario por ambiente documentado | [S06 §CORS y variables](../entregables-asesoria/entregable-s06-sprint-5-review.md) · §6 |
-| 7. Seguridad, usuarios y permisos | Gestión de secretos, RBAC, rate limit y auditoría OWASP documentados; cuentas y puertos inventariados; firewall gestionado por Render | [S04 §Estado Docker](../entregables-asesoria/entregable-s04-sprint-3-review.md) · §7 · `docs/auditoria/estado-brechas.md` |
-| 8. Pipeline y monitoreo | CI, cobertura, integridad FK y **rollback de BD** documentados; monitoreo y rollback de app **pendientes operativos** | [S08 §2–5](../entregables-asesoria/entregable-s08-sprint-7-review.md) · §8 |
-| 9. Mantenimiento y capacitación | Calendario y matriz de soporte definidos; capacitación formal pendiente | [S09 §4, §6](../entregables-asesoria/entregable-s09-cierre-final.md) · §9 |
-| 10. Aceptación y entrega | Gate Docker, UAT de 38 casos y acta firmada electrónicamente el 2026-11-27 | [S09 §1, §5–6](../entregables-asesoria/entregable-s09-cierre-final.md) · [UAT](../aceptacion/pruebas-aceptacion.md) · §10 |
+| 7. Seguridad, usuarios y permisos | Roles MySQL de mínimo privilegio probados; secretos fuera de Git; **TiDB sigue con cuenta de más privilegios** y no hay host Linux/SSH/UFW | [S06](../entregables/entregable-s06-seguridad-y-respaldo.md) · §7 |
+| 8. Pipeline y monitoreo | CI `46714668799` verde; release por tag, sonda externa y rollback de app **no ejecutados** | [S07](../entregables/entregable-s07-pipeline-y-monitoreo.md) · §8 |
+| 9. Mantenimiento y capacitación | Calendario, soporte N0–N3 y runbooks; **capacitación formal no ejecutada**; MySQL 8.0 y RN 0.81 EOL; móvil con 147 vulnerabilidades | [S08](../entregables/entregable-s08-mantenimiento-soporte-y-capacitacion.md) · §9 |
+| 10. Aceptación y entrega | UAT 38 casos (37+1) y acta firmada 2026-11-27; **gate cruzado del bootcamp no ejecutado** | [S09](../entregables/entregable-s09-aceptacion-y-entrega.md) · [UAT](../aceptacion/pruebas-aceptacion.md) · [acta](../aceptacion/acta-entrega.md) · §10 |
 
 ## Mapa de semanas y entregables
 
@@ -32,10 +39,10 @@ Solo datos sintéticos: nada de IPs, usuarios ni contraseñas reales. -->
 | S03 | [entregable-s03-hosting-dominio.md](../entregables/entregable-s03-hosting-dominio.md) (2026-10-21) | §4 Hosting y dominio | ✅ |
 | S04 | [entregable-s04-sprint-3-review.md](../entregables-asesoria/entregable-s04-sprint-3-review.md) | §5 Despliegue · evidencia de contenedores, variables de entorno y respuesta HTTP | ✅ Smoke público verificado 2026-11-26; instalación local documentada |
 | S05 | [entregable-s05-sprint-4-review.md](../entregables-asesoria/entregable-s05-sprint-4-review.md) | §2 Ejecución de reglas · §6 Verificación en contenedor | ✅ Reglas y verificación documentadas; inventario por ambiente en §6 |
-| S06 | [entregable-s06-sprint-5-review.md](../entregables-asesoria/entregable-s06-sprint-5-review.md) | §6 Integración frontend-backend, variables, CORS y arranque | ✅ Integración, Docker e inventario por ambiente verificados (§6) |
-| S07 | [entregable-s07-sprint-6-review.md](../entregables-asesoria/entregable-s07-sprint-6-review.md) | §5 Despliegue · §8 orden de arranque y healthchecks | 🟡 Healthchecks y orden verificados; monitoreo y rollback de app pendientes (§8) |
-| S08 | [entregable-s08-sprint-7-review.md](../entregables-asesoria/entregable-s08-sprint-7-review.md) | §8 Pruebas y CI · §10 criterios de prueba | 🟡 Cobertura y CI documentados; UAT cerrada; monitoreo y capacitación pendientes |
-| S09 | [entregable-s09-cierre-final.md](../entregables-asesoria/entregable-s09-cierre-final.md) | §5 Gate de instalación · §10 Aceptación y hand-off | ✅ Gate Docker aprobado; UAT y acta firmadas 2026-11-27 (alcance declarado) |
+| S06 | [entregable-s06-seguridad-y-respaldo.md](../entregables/entregable-s06-seguridad-y-respaldo.md) (2026-12-01) | §3 Respaldo final · §7 Seguridad, usuarios y permisos | 🟡 Roles MySQL probados; TiDB pendiente; respaldo cifrado local; sin host Linux/SSH/UFW. Complementa [sprint 5](../entregables-asesoria/entregable-s06-sprint-5-review.md) |
+| S07 | [entregable-s07-pipeline-y-monitoreo.md](../entregables/entregable-s07-pipeline-y-monitoreo.md) (2026-12-01) | §8 Pipeline y monitoreo | 🟡 CI `46714668799` verde; release por tag, sonda externa y rollback de app no ejecutados. Complementa [sprint 6](../entregables-asesoria/entregable-s07-sprint-6-review.md) |
+| S08 | [entregable-s08-mantenimiento-soporte-y-capacitacion.md](../entregables/entregable-s08-mantenimiento-soporte-y-capacitacion.md) (2026-12-01) | §9 Mantenimiento, soporte y capacitación | 🟡 Calendario/soporte/runbooks; capacitación no ejecutada; MySQL 8.0 y RN 0.81 EOL; móvil con 147 vulnerabilidades. Complementa [sprint 7](../entregables-asesoria/entregable-s08-sprint-7-review.md) |
+| S09 | [entregable-s09-aceptacion-y-entrega.md](../entregables/entregable-s09-aceptacion-y-entrega.md) (2026-12-01) | §10 Aceptación y entrega | 🟡 UAT 38 (37+1) y acta firmada; **gate cruzado del bootcamp no ejecutado**; anexo operativo agregado sin modificar el acta. Complementa [cierre final](../entregables-asesoria/entregable-s09-cierre-final.md) |
 
 > Regla del módulo: en la semana 9 este documento debe permitir que **otro equipo instale el
 > proyecto desde cero sin ayuda**. Comandos copiables y criterios verificables siempre.
@@ -94,26 +101,31 @@ segundo host físico, que sigue pendiente porque el proyecto no dispone de un se
 | Ejecutar smoke de API y smoke E2E tras migrar. | QA | `/api/productos` devuelve 200 y smoke 3/3 en producción (2026-11-26); smoke post-restore local pendiente. |
 | Conservar origen hasta aprobar el destino; ejecutar rollback si falla un criterio. | DevOps / administrador de BD | Reversión completada en **3.195 ms**, dentro de la ventana ≤2 h descrita en S02; simulacro local aprobado. |
 
-## 3. Plan de respaldo — Semanas 2 y 6 (CE-4) ✅ (S02) · ⬜ (S6 parcial: cifrado)
+## 3. Plan de respaldo — Semanas 2 y 6 (CE-4) ✅ (S02) · 🟡 (S06: cifrado local y restauración; faltan 3-2-1, automatización y restaurador independiente)
 
-Documento fuente: **[entregable-s02-planes.md §3](../entregables/entregable-s02-planes.md)**.
+Documentos fuente: **[S02 §3](../entregables/entregable-s02-planes.md)** (diseño) y
+**[S06 — Plan de respaldo final](../entregables/entregable-s06-seguridad-y-respaldo.md)**
+(implementación y evidencia 2026-12-01).
 
 | Aspecto | Decisión |
 |---|---|
-| Qué se respalda | BD completa (**39 tablas**, dump lógico con rutinas/triggers/events) · medios zip de `frontend/public/images` (solo lo que cae a disco como fallback; el histórico vive en Cloudinary — la carpeta queda vacía en git con `.gitkeep`) · `.env` cifrado por canal externo · repo (git) |
-| Objetivos | **RPO 24 h · RTO 1 h** (respaldo diario 23:30; la restauración de prueba real tomó 3,4 s) |
-| Herramientas | `scripts/respaldar.sh` (mysqldump **dentro** del contenedor, tamaño>1KB + SHA-256) · `scripts/backup.ps1` (respaldo + rotación) |
-| Política 3-2-1 | Copia 1: disco local `backups/mysql/` · Copia 2: disco externo/USB semanal desconectado · Copia 3: nube (Drive/OneDrive) semanal |
-| Retención | 7 días con rotación (`-RetencionDias 7`), diario a las 23:30 vía `schtasks` |
-| Cifrado | Pendiente (mejora MC → GPG en copias fuera del sitio; se cierra en S06) |
-| Restauración probada | 8 pasos con comandos copiables; prueba real en base aparte: **3.195 ms** (2026-11-26), **39/39 tablas idénticas (2.904 filas)**, SHA-256 del dump `EA0A0392…DB21BC`; antes: 3.371 ms/35 tablas (S02) |
-| Calendario de pruebas | Mensual: restauración en base aparte + diff · trimestral: entorno completo y rotación de medios · semanal: revisión de `backups/backup.log` |
+| Qué se respalda | BD completa (**39 tablas del esquema**; el dump local del corte tiene 38 porque falta `BANNERS`) con rutinas/triggers/events · medios de `frontend/public/images` como fallback (el histórico vive en Cloudinary) · `.env` por canal seguro, no dentro del dump · repo Git |
+| Objetivos | **RPO 24 h · RTO 1 h** como objetivos; el RPO no está garantizado porque la tarea diaria aún no está programada. Importación medida: **1,42 s** |
+| Herramientas | `scripts/respaldar-cifrado.mjs` (dump dentro del contenedor + GPG AES-256 + verificación SHA-256 + retención) · `scripts/verificar-restauracion.mjs` (restauración en BD aparte) · `scripts/respaldar.sh`/`backup.ps1` quedan como legado en claro |
+| Política 3-2-1 | Copia 1: `backups/mysql/cifrados/` local · Copia 2: disco externo/USB semanal **pendiente** · Copia 3: nube semanal **pendiente** |
+| Retención | 7 días local (`RETENER_DIAS=7`); la copia externa y la nube no tienen retención implementada |
+| Cifrado | **GPG AES-256** con passphrase externa; el dump en claro no se escribe en disco. **No existe passphrase de producción**; la del simulacro fue temporal y se eliminó, por lo que ese archivo no es recuperable ni operativo |
+| Restauración probada | 2026-12-01: **38/38 tablas**, **2.539/2.539 filas**, 328 ms de descifrado, 1.420 ms de importación, SHA-256 `bd77e47f…def09d`; 2026-11-26 histórico: 39/39 tablas, 2.904 filas, 3.195 ms. Ambos simulacros los hizo el mismo operador |
+| Calendario de pruebas | Mensual: restauración en BD aparte + diff · trimestral: entorno completo y rotación de medios · semanal: revisión de `backups/backup.log`. **No programado** |
+
+**Brecha de mínimo privilegio:** el respaldo usa `root` dentro del contenedor; no se creó un
+usuario `jadda_backup` de solo lectura. Se propone para la siguiente iteración.
 
 | Secuencia de actividades | Responsable (rol) | Criterio de éxito medible |
 |---|---|---|
-| Generar respaldo con `scripts/respaldar.sh`, verificar tamaño y SHA-256. | Operaciones / administrador de BD | Archivo >1 KB y hash registrado, conforme al procedimiento S02; el simulacro de cierre generó 310.763 B con hash verificado. |
-| Restaurar en una BD separada y comparar conteos. | Administrador de BD / QA | Restauración de prueba documentada: **39/39 tablas idénticas y 2.904 filas** (2026-11-26). |
-| Mantener copias local, externa y nube según retención. | Operaciones | Script y rotación de 7 días listos; la tarea diaria de las 23:30 **no está programada** y las copias externa/nube están pendientes. |
+| Generar respaldo cifrado y verificar descifrado/SHA-256. | Operaciones / administrador de BD | `[OK] Respaldo cifrado` y `verificación de descifrado OK`; archivo >1 KB y hash registrado |
+| Restaurar en una BD separada y comparar tablas/filas. | Administrador de BD / QA | `[OK] Restauración idéntica`: 38/38 tablas y 2.539/2.539 filas (2026-12-01); falta un restaurador independiente |
+| Mantener copias local, externa y nube según retención. | Operaciones | Copia local cifrada de simulacro; tarea diaria, passphrase operativa y copia externa/nube **pendientes** |
 
 ## 4. Hosting y dominio — Semana 3 (CE-1) ✅
 
@@ -228,20 +240,22 @@ siembra demos. CI usa MySQL efímero y credenciales de prueba que mueren con el 
 | 3. Verificar salud y API con las rutas del §5.2. | QA | **3/3 rutas 200** en el smoke público 2026-11-26. |
 | 4. Registrar divergencias entre dev, prueba y producción. | QA / DevOps | Tabla §6.1 con las diferencias clave; no quedan divergencias sin documentar. |
 
-## 7. Seguridad, usuarios y permisos — Semana 6 (CE-1) — ✅ verificado 2026-11-27
+## 7. Seguridad, usuarios y permisos — Semana 6 (CE-1) — ✅ verificado 2026-11-27 · 🟡 S06 2026-12-01
 
 **Estado:** S04 documenta que BD, secretos y puertos se configuran por entorno; S09 registra la
 gestión de credenciales admin. En el cierre se completó la matriz de cuentas, se confirmó la
-exposición de puertos y se localizaron las pruebas negativas de acceso. Queda **una acción de
-operación pendiente**: activar `DB_USER=jadda_app` en TiDB Cloud producción (hoy el backend usa una
-cuenta con más privilegios de los necesarios).
+exposición de puertos y se localizaron las pruebas negativas de acceso. El
+**[entregable S06](../entregables/entregable-s06-seguridad-y-respaldo.md)** agrega pruebas
+negativas de privilegios en MySQL aislado (app sin DDL/TRUNCATE; migrador sin DROP) y el respaldo
+cifrado. Queda **una acción de operación pendiente**: activar `DB_USER=jadda_app` en TiDB Cloud
+producción (hoy el backend usa una cuenta con más privilegios de los necesarios).
 
 ### 7.1 Matriz de cuentas y privilegios
 
 | Capa | Cuenta | Alcance | Privilegios | Dueño | Estado |
 |---|---|---|---|---|---|
 | SO / host | Usuario Windows del desarrollador | Máquina local | Docker Desktop + acceso al repo | Yeison Fernández | Activa |
-| SO / contenedores | `root` dentro de cada contenedor | Contenedor | Proceso del servicio | Docker | Activa (efímera) |
+| SO / contenedores | `root` en MySQL; `node` (uid 1000) en backend; `nginx` worker en frontend | Contenedor | Procesos del servicio; el backend no corre como `root` (`USER node`) | Docker | Activa (efímera) |
 | MySQL dev | `root` (solo `127.0.0.1:3306`) | `jadda_sports_db` | Todos (entorno local) | Desarrollo | Activa |
 | MySQL prod (compose) | `root` | Solo bootstrap del contenedor | Todos | DevOps | Activa; no expuesta |
 | MySQL prod (compose) | `jadda_migrator` | `jadda_sports_db.*` | SELECT/INSERT/UPDATE/DELETE + CREATE/ALTER/INDEX/REFERENCES; **sin DROP ni `*.*`** | DevOps | Definida en `scripts/sql/usuarios-produccion.sql` |
@@ -291,26 +305,31 @@ que auditar en Render, y eso se declara como dependencia del proveedor.
 | Fuerza bruta | `tests/backend/integration/fuerza-bruta.test.js` | 10 logins fallidos bloquean la cuenta; correo inexistente → 401 |
 | Rutas admin | `tests/backend/integration/admin-panel.test.js` | Dashboard sin sesión → 401; el resto exige admin |
 | Gates de rutas | `tests/backend/routes/*.gates.test.js` | 401/403 en checkout, pagos, planes, productos, retos, vendedor y sesión |
+| Privilegios BD | S06 §7.3: `node scripts/verificar-privilegios.mjs` (MySQL 8.0.46) | 13/13 PASS: app SELECT/INSERT/UPDATE/DELETE OK; CREATE/DROP/ALTER/TRUNCATE → 1142. Migrador CREATE/ALTER OK; DROP/CREATE DATABASE/GRANT → 1142/1044 |
 
 **Cobertura de la verificación:** 43 archivos de prueba contienen aserciones 401/403 y 3 archivos
 cubren 429. Las pruebas corren en la suite de 1123 unitarias + 132 de integración; no son sondas
-manuales sin repetibilidad.
+manuales sin repetibilidad. La prueba de privilegios de BD se ejecutó en un contenedor aislado y
+se documenta en S06; la equivalente en TiDB sigue pendiente.
 
 | Secuencia de actividades | Responsable (rol) | Criterio de éxito medible |
 |---|---|---|
 | 1. Inventariar cuentas y permisos de sistema operativo, MySQL/TiDB y aplicación. | DevOps / administrador de BD | Matriz §7.1 completa con alcance, privilegios y dueño. |
 | 2. Revisar exposición de puertos y reglas de firewall del entorno. | DevOps / seguridad | Tabla §7.2: dev en loopback, prod solo nginx 80/443, Render/TiDB gestionados por el proveedor. |
 | 3. Confirmar que los secretos no están en Git y rotar credenciales iniciales. | Seguridad / administrador de BD | `git ls-files` sin `.env` reales; `git grep` de llaves sin hallazgos; rotación de admin y `jadda_app` **pendiente del propietario**. |
-| 4. Ejecutar pruebas negativas de acceso con cuentas de menor privilegio. | QA / administrador de BD | §7.4: 401/403/429 verificados por pruebas automatizadas; la prueba con `jadda_app` en TiDB queda pendiente de activar la cuenta. |
+| 4. Ejecutar pruebas negativas de acceso con cuentas de menor privilegio. | QA / administrador de BD | §7.4: 401/403/429 verificados por pruebas automatizadas; privilegios MySQL probados en S06 (app sin DDL/TRUNCATE, migrador sin DROP). La prueba con `jadda_app` en TiDB queda pendiente de activar la cuenta. |
 
 ## 8. Pipeline de despliegue y monitoreo — Semana 7 (CE-1, CE-5) — ✅ pipeline · 🟡 monitoreo y rollback de app
 
 **Estado:** el workflow de CI define **11 jobs** (lint/TypeScript, unit backend, integración con MySQL,
 unit frontend, audit de dependencias, build, imágenes de producción, E2E Playwright, evidencia de
-commits de test, cobertura backend y smoke legacy). El job E2E quedó fijado a Chromium en el commit
-`ff278c3`. La **cobertura fusionada** corre con trinquete 80 y la **integridad FK** tiene script propio.
-El monitoreo externo de `/health` y el rollback de la **aplicación** siguen pendientes operativos; el
-rollback de **base de datos** sí se ejecutó y se midió.
+commits de test, cobertura backend y smoke legacy). El run
+**[`46714668799`](https://github.com/yeisonfernandez2022-crypto/Jadda_Sports_React/actions/runs/46714668799)**
+del 2026-12-01 sobre `main`/`ff242ba` terminó en **success**: 10 jobs verdes y `e2e-smoke` legacy
+omitido, en 6 min 45 s. La **cobertura fusionada** corre con trinquete 80 y la **integridad FK**
+tiene script propio. El monitoreo externo de `/health` y el rollback de la **aplicación** siguen
+pendientes operativos; el rollback de **base de datos** sí se ejecutó y se midió. El detalle está
+en el **[entregable S07](../entregables/entregable-s07-pipeline-y-monitoreo.md)**.
 
 ### 8.1 Pipeline vigente
 
@@ -328,31 +347,36 @@ rollback de **base de datos** sí se ejecutó y se midió.
 | 10. Cobertura | `cobertura-backend` | Fusión unit+integración, umbral 80 | Definido |
 | 11. Humo legacy | `e2e-smoke` | `tests/smoke.mjs` (25 checks) | Definido; el job legacy se conserva por compatibilidad |
 
-**Limitación honesta:** el cierre se hizo con cambios **sin commitear**, así que no hay un run nuevo de
-CI que citar. El último run registrado en S09 fue **8/9 jobs verdes** con el job legacy omitido por
-diseño; la cifra de 11 jobs es la del workflow vigente, no la de aquel run. El primer push del cierre
-debe confirmar los 11 jobs.
+**Limitación honesta:** el run `46714668799` es un `push` a `main`, no un `pull_request`; no
+demuestra que una rama no pueda fusionarse sin checks. Los cambios de este cierre (S06–S09,
+`release.yml`, `uptime.yml`, Dependabot y runbooks) están **sin commitear** y no están cubiertos
+por ese run. La protección de `main` no se pudo verificar (API 401 sin token). El primer push del
+cierre debe confirmar que los workflows nuevos no rompen el pipeline.
 
 ### 8.2 Monitoreo de disponibilidad
 
 | Qué | Cómo | Estado |
 |---|---|---|
 | Salud del backend | Render `healthCheckPath: /health` (definido en `render.yaml`) | Activo: Render reinicia el servicio si `/health` deja de responder 200 |
-| Disponibilidad externa | No hay sonda programada ni canal de alerta | **Pendiente** |
+| Disponibilidad externa | `uptime.yml` propuesto cada 15 min | **No activo**; sin sonda ni alerta real |
 | Errores de aplicación | Logs de Render (consola del servicio) | Disponible, sin alertas |
 | Base de datos | Panel de TiDB Cloud (métricas y conexiones) | Disponible, sin alertas |
+| Respaldo | `backups/backup.log` + archivo cifrado reciente | Sin heartbeat ni tarea programada |
 | Integridad FK | `node backend/scripts/auditar-fk.js` (manual) | Script listo; no programado |
+| Versión desplegada | No hay endpoint `/version` | **Brecha de trazabilidad** |
 
-**Procedimiento propuesto (no activado):** workflow programado cada 15 minutos que consulte
-`https://jadda-backend.onrender.com/health` y `https://jadda-frontend.onrender.com/`; si una ruta deja
-de responder 200 dos veces seguidas, abrir un issue o enviar correo al propietario. El umbral de dos
-fallos evita el ruido del cold start de Render Free (~1 min).
+**Procedimiento propuesto (no activado):** [`uptime.yml`](../../.github/workflows/uptime.yml)
+consulta cada 15 minutos el frontend, `/health`, `/api/health` y `/api/productos`; hace tres
+intentos con pausas para absorber el cold start de Render Free y, si falla, abre/actualiza un
+issue. No se ejecutó ni se recibió una alerta real. No se usa Uptime Kuma porque no hay un host
+autogestionado disponible; el tradeoff es que depende de GitHub Actions.
 
 ### 8.3 Rollback
 
 | Nivel | Procedimiento | Evidencia | Estado |
 |---|---|---|---|
-| Base de datos | Dump lógico → restaurar en BD aparte → comparar conteos → re-migrar | Dump **310.763 B**, SHA-256 `EA0A0392…DB21BC`; restore **3.195 ms**; **39 tablas / 2.904 filas idénticas**; re-migración **1.570 ms** deja 45 FK/0 colgantes | ✅ Ejecutado 2026-11-26 |
+| Base de datos (S06) | Dump cifrado → restaurar en BD aparte → comparar tablas/filas | **38/38 tablas** y **2.539/2.539 filas**; descifrado 328 ms; importación **1.420 ms**; SHA-256 `bd77e47f…def09d`; mismo operador | ✅ Ejecutado 2026-12-01 |
+| Base de datos (histórico) | Dump lógico → restaurar en BD aparte → comparar conteos → re-migrar | Dump **310.763 B**, SHA-256 `EA0A0392…DB21BC`; restore **3.195 ms**; **39 tablas / 2.904 filas idénticas**; re-migración **1.570 ms** deja 45 FK/0 colgantes | ✅ Ejecutado 2026-11-26 |
 | Aplicación (compose) | Relanzar la imagen previa `jadda-prod-backend:latest` con el mismo `.env` | El contenedor previo falla al arrancar si falta `PAYMENT_GATEWAY=wompi` + llaves o `ALLOW_SIMULATED_PAYMENTS=true` | 🟡 No ejecutado |
 | Aplicación (Render) | Dashboard → servicio → *Rollback to this deploy* sobre el deploy anterior, o `git revert` + push | Render conserva los deploys previos | 🟡 Procedimiento documentado, no ensayado |
 | Esquema | `node database/migrate.js` es idempotente; la limpieza de FK legada se repite sin efecto | Re-migración medida en 1.570 ms | ✅ Verificado en local |
@@ -362,38 +386,52 @@ fallos evita el ruido del cold start de Render Free (~1 min).
 o, para una demo sin pasarela real, `-e ALLOW_SIMULATED_PAYMENTS=true`. No se ejecutó porque el entorno
 de prueba no tenía las llaves y no se quiso simular una configuración de producción.
 
-### 8.4 Respaldo diario
+### 8.4 Respaldo cifrado y programación
 
-- `scripts/backup.ps1` y `scripts/restaurar-backup.ps1` están probados; `scripts/respaldar.sh` cubre
-  Linux. La rotación de 7 días está implementada.
-- **No** hay tarea programada a las 23:30 en esta máquina; el respaldo de TiDB Cloud Starter se hace
-  desde su consola y no se ha ejecutado contra producción.
-- Programación pendiente (Windows): `schtasks /Create /SC DAILY /ST 23:30 /TN "JADDA backup" /TR "powershell -File scripts\backup.ps1"`.
+- `scripts/respaldar-cifrado.mjs` genera el dump dentro del contenedor, lo cifra con GPG AES-256,
+  verifica el descifrado por SHA-256 y aplica retención local de 7 días. El 2026-12-01 produjo
+  **228.824 B** en claro → **55.159 B** cifrado, con hash `bd77e47f…def09d` y restauración
+  38/38 tablas / 2.539 filas.
+- `scripts/backup.ps1`, `scripts/restaurar-backup.ps1` y `scripts/respaldar.sh` quedan como
+  legado en claro; no se usan para la copia cifrada.
+- **No** hay tarea programada a las 23:30; el respaldo de TiDB Cloud Starter se hace desde su
+  consola y no se ha ejecutado contra producción. La copia externa/nube y la passphrase de
+  producción están pendientes.
+- Programación pendiente (Windows): `schtasks /Create /SC DAILY /ST 23:30 /TN "JADDA backup cifrado" /TR "node C:\ruta\al\repo\scripts\respaldar-cifrado.mjs"`.
 
 | Secuencia de actividades | Responsable (rol) | Criterio de éxito medible |
 |---|---|---|
-| 1. Ejecutar el workflow de CI del commit candidato. | Dev / QA | 11 jobs definidos; el primer push del cierre debe confirmarlos en verde. |
-| 2. Construir imágenes de producción y comprobar healthchecks. | DevOps | `build-imagenes-prod` definido; healthchecks de compose prod validados con `config --quiet`. Las pruebas dentro de las imágenes siguen pendientes. |
-| 3. Revisar disponibilidad y errores del servicio desplegado. | Operaciones | `/health` activo en Render; monitor externo y alertas **pendientes** (procedimiento en §8.2). |
-| 4. Ejecutar rollback controlado en entorno de prueba. | DevOps / QA | BD: **3.195 ms**, 2.904 filas idénticas. App: procedimiento documentado, **no ejecutado** (§8.3). |
+| 1. Ejecutar el workflow de CI del commit candidato. | Dev / QA | Run `46714668799` en `main`/`ff242ba`: **10 jobs verdes + `e2e-smoke` omitido**; no fue PR ni cubre los cambios nuevos sin commitear. |
+| 2. Construir imágenes de producción y comprobar healthchecks. | DevOps | `build-imagenes-prod` verde en CI; `release.yml`/GHCR **no ejecutados**; healthchecks de compose prod validados con `config --quiet`. |
+| 3. Revisar disponibilidad y errores del servicio desplegado. | Operaciones | `/health` activo en Render; `uptime.yml` propuesto, **no ejecutado**; sin alerta real (§8.2). |
+| 4. Ejecutar rollback controlado en entorno de prueba. | DevOps / QA | BD 2026-12-01: **38/38 tablas**, **2.539 filas**, 1,42 s. App: procedimiento documentado, **no ejecutado** (§8.3). |
 
 ## 9. Mantenimiento, soporte y capacitación — Semana 8 (CE-5) — ✅ calendario y soporte · 🟡 capacitación formal
 
-**Estado:** S09 deja riesgos, deuda técnica y hand-off documentados. En el cierre se define el calendario
-de mantenimiento y la matriz de soporte; la **capacitación formal con participantes externos no se
-ejecutó** y se declara pendiente.
+**Estado:** el **[entregable S08](../entregables/entregable-s08-mantenimiento-soporte-y-capacitacion.md)**
+deja el calendario, el inventario EOL, el modelo N0–N3, los runbooks y el plan de capacitación. La
+**capacitación formal con participantes externos no se ejecutó** y se declara pendiente. Los riesgos
+abiertos son MySQL 8.0 y React Native 0.81 EOL, 147 vulnerabilidades en móvil y la ausencia de tarea
+diaria de respaldo.
 
 ### 9.1 Calendario de mantenimiento
 
 | Frecuencia | Actividad | Responsable | Evidencia |
 |---|---|---|---|
-| Diaria (23:30) | Respaldo de BD con `scripts/backup.ps1` + revisión de `backups/backup.log` | Operaciones | **Tarea no programada aún**; script probado |
-| Semanal | Revisión de logs de Render, errores 5xx y espacio de TiDB | Operaciones | Manual; sin alerta automatizada |
-| Mensual | Restauración en BD aparte + comparación de conteos; `pnpm audit` | QA / DevOps | Simulacro 2026-11-26 aprobado |
-| Trimestral | Actualización de dependencias, revisión de credenciales y prueba de rollback | DevOps / Seguridad | Procedimiento documentado |
-| Por release | `tsc -b`, lint, unitarias, integración, build, smoke y cobertura | Dev / QA | CI de 11 jobs |
+| Diaria (23:30) | Respaldo cifrado con `scripts/respaldar-cifrado.mjs` + revisión de `backups/backup.log` | Operaciones | **Tarea no programada aún**; script probado 2026-12-01 |
+| Semanal | Revisión de logs de Render, errores 5xx, espacio de TiDB y PRs de Dependabot | Operaciones / Dev | Manual; `dependabot.yml` propuesto, no fusionado |
+| Mensual | Restauración en BD aparte + comparación de tablas/filas; `pnpm audit` | QA / DevOps | Simulacro 2026-12-01: 38/38 tablas, 2.539 filas; móvil con 147 vulnerabilidades |
+| Trimestral | Revisión EOL, actualización de dependencias, rotación de credenciales y prueba de rollback | DevOps / Seguridad | Procedimiento documentado; MySQL 8.0 y RN 0.81 ya EOL |
+| Por release | `tsc -b`, lint, unitarias, integración, build, smoke y cobertura | Dev / QA | CI de 11 jobs; `release.yml` propuesto, no ejecutado |
 
 ### 9.2 Matriz de soporte
+
+| Nivel | Quién | Alcance | Canal |
+|---|---|---|---|
+| N0 | Usuario | Guía rápida, FAQ, manual y mensajes de la app | `docs/ayuda/` y manual |
+| N1 | Triaje del equipo | Clasificar, reproducir, pedir evidencia | Formulario de issue |
+| N2 | Desarrollo | Corregir código/datos y desplegar | Issue + rama + CI |
+| N3 | Proveedor | Render, TiDB, Wompi, Brevo, Cloudinary, Google | Consola del proveedor |
 
 | Severidad | Definición | Tiempo objetivo | Canal | Dueño |
 |---|---|---|---|---|
@@ -403,34 +441,41 @@ ejecutó** y se declara pendiente.
 | P4 | Cosmético o mejora | Próximo ciclo | Plan de mejora continua | Yeison Fernández |
 
 No hay SLA contractual ni turno 24/7; la matriz es una guía de priorización, no una obligación horaria.
+Los runbooks operativos están en [`docs/runbooks/`](../runbooks/README.md).
 
 ### 9.3 Capacitación
 
-- **Material listo:** `docs/aceptacion/guia-capacitacion.md` con sesiones de 45/30/60 min para cliente,
-  vendedor y administrador; manuales de instalación, técnico y usuario final.
+- **Material listo:** `docs/aceptacion/guia-capacitacion.md` con sesiones de 45/30/60/45 min para
+  cliente, vendedor, administrador y operaciones; manuales de instalación, técnico y usuario final;
+  guía rápida y FAQ en `docs/ayuda/`; runbooks de salud y respaldo.
+- **Sesión de operaciones (nueva, 45 min):** respaldo cifrado, restauración de prueba, diagnóstico de
+  `/health` y uso de runbooks. Material en S08 §9.4.
 - **Ejecución:** no hubo sesión formal con participantes externos ni lista de asistencia. La
   transferencia de este cierre es documental. Queda como pendiente del propietario.
 
 | Secuencia de actividades | Responsable (rol) | Criterio de éxito medible |
 |---|---|---|
 | 1. Acordar calendario de revisión de dependencias, respaldos, logs y disponibilidad. | Operaciones / Product Owner | Calendario §9.1 con frecuencia, responsable y evidencia. |
-| 2. Definir niveles de soporte, horario y canal de escalamiento. | Product Owner / soporte | Matriz §9.2 aprobada; sin SLA contractual declarado. |
-| 3. Capacitar al equipo en despliegue, respaldo/restauración y atención de incidentes. | DevOps / soporte | Guía y manuales entregados; **sesión práctica pendiente** (no ejecutada). |
+| 2. Definir niveles de soporte, horario y canal de escalamiento. | Product Owner / soporte | Niveles N0–N3 y prioridades §9.2; sin SLA contractual declarado. |
+| 3. Capacitar al equipo en despliegue, respaldo/restauración y atención de incidentes. | DevOps / soporte | Guía, manuales, FAQ y runbooks entregados; **sesión práctica pendiente** (no ejecutada). |
 | 4. Revisar deuda técnica y pendientes del hand-off S09 §6. | Product Owner / Dev | `docs/calidad/informe-final-cierre.md` §5 con 10 pendientes priorizados. |
 
-## 10. Aceptación y entrega — Semana 9 (CE-1 a CE-5) — ✅ UAT y acta firmadas
+## 10. Aceptación y entrega — Semana 9 (CE-1 a CE-5) — ✅ UAT y acta firmadas · ⬜ gate cruzado no ejecutado
 
-**Estado:** el gate Docker de clon limpio figura como aprobado en S09 §1; la demo integrada está descrita
-en S09 §5 y las pruebas de reglas/flujo están registradas en S05. En el cierre se ejecutaron los **38
-casos UAT** en modalidad automatizada + inspección y se firmó el acta electrónicamente el 2026-11-27,
-con alcance declarado (web completa, móvil parcial 61/67 ≈ 91,0 %).
+**Estado:** el **[entregable S09](../entregables/entregable-s09-aceptacion-y-entrega.md)** consolida
+las secciones 1–9 y separa dos decisiones: el **cliente aceptó** el software el 2026-11-27 con el
+alcance y las exclusiones del acta; el **Producto del bootcamp no se declara aprobado** porque el
+simulacro cruzado con otro equipo y un observador **no se ejecutó**. La UAT tuvo **38 casos: 37
+aprobados, 1 parcial, 0 fallos (97,4 %)**. El acta no se modificó; se agregó el
+**[anexo operativo](../aceptacion/anexo-operativo-entrega.md)**.
 
 | Secuencia de actividades | Responsable (rol) | Criterio de éxito medible |
 |---|---|---|
-| 1. Ejecutar el gate Docker desde un clon limpio. | QA / equipo receptor | Tres contenedores arrancan; `/health`, `/api/productos` y `/` responden 200 (S09 §1). |
-| 2. Ejecutar la demo integrada y las pruebas de aceptación acordadas. | QA / Product Owner | **38 casos revisados: 37 aprobados, 1 parcial, 0 fallos (97,4 %)**; evidencia en `docs/aceptacion/pruebas-aceptacion.md`. |
-| 3. Hacer un simulacro de instalación/recuperación por el equipo receptor. | Equipo receptor / DevOps | Restauración de BD probada (3.195 ms, 2.904 filas idénticas); instalación por un tercero **no ejecutada** (no hay equipo receptor externo). |
-| 4. Entregar repositorio, documentación, accesos por canal seguro y acta. | Product Owner / DevOps | Repositorio y documentación entregados; secretos fuera de Git; **acta firmada electrónicamente 2026-11-27** (`docs/aceptacion/acta-entrega.md`). |
+| 1. Ejecutar el gate Docker desde un clon limpio. | QA / equipo receptor | Tres contenedores arrancan; `/health`, `/api/productos` y `/` responden 200 (S09 §1). El gate lo ejecutó el mismo equipo, no un tercero. |
+| 2. Ejecutar la demo integrada y las pruebas de aceptación acordadas. | QA / Product Owner | **38 casos revisados: 37 aprobados, 1 parcial, 0 fallos (97,4 %)**; evidencia en `docs/aceptacion/pruebas-aceptacion.md`. Sin cliente externo. |
+| 3. Hacer un simulacro de instalación/recuperación por el equipo receptor. | Equipo receptor / DevOps | Restauración 2026-12-01: **38/38 tablas, 2.539 filas, 1,42 s**, mismo operador. Instalación y gate por un tercero **no ejecutados**; el Producto del bootcamp queda **⬜**. |
+| 4. Entregar repositorio, documentación, accesos por canal seguro y acta. | Product Owner / DevOps | Repositorio y documentación entregados; secretos fuera de Git; **acta firmada electrónicamente 2026-11-27** (`docs/aceptacion/acta-entrega.md`). Accesos de Render/TiDB y passphrase **no transferidos**; se declaran en el anexo. |
 
 **Limitaciones de la aceptación:** no hubo cliente externo ni revisor independiente; la firma es
 electrónica y el mismo firmante representa ambos roles. Se declara en el acta y en el informe final.
+El gate del bootcamp sigue abierto: no se simula con el mismo desarrollador ni con una IA.

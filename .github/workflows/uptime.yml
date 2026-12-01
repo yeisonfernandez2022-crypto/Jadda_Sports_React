@@ -1,0 +1,134 @@
+name: Uptime - JADDA SPORTS
+
+# Propuesta S07. No se ha ejecutado todavía.
+# Sonda externa cada 15 minutos con tres intentos para absorber el cold start
+# de Render Free. Si falla, abre/actualiza un issue; si vuelve la salud, lo cierra.
+# Limitación: depende de GitHub Actions; no es un servicio 24/7 con guardia.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: uptime-jadda
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sonda:
+    name: Sondear producción
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Consultar endpoints
+        id: sonda
+        shell: bash
+        run: |
+          set -uo pipefail
+          FRONT="https://jadda-frontend.onrender.com/"
+          API="https://jadda-backend.onrender.com"
+
+          probar() {
+            local nombre="$1" url="$2" patron="${3:-}"
+            local ok=0 code=""
+            for intento in 1 2 3; do
+              code=$(curl -L -sS -o /tmp/uptime-body -w '%{http_code}' --max-time 120 "$url" || true)
+              if [ "$code" = "200" ] && { [ -z "$patron" ] || grep -q "$patron" /tmp/uptime-body; }; then
+                ok=1
+                break
+              fi
+              echo "Intento $intento falló para $nombre (HTTP $code)"
+              sleep 20
+            done
+            if [ "$ok" -eq 1 ]; then
+              echo "OK $nombre (HTTP $code)"
+            else
+              echo "FALLO $nombre (HTTP $code)"
+              return 1
+            fi
+          }
+
+          fallos=0
+          probar "frontend" "$FRONT" || fallos=$((fallos + 1))
+          probar "backend /health" "$API/health" '"ok":true' || fallos=$((fallos + 1))
+          probar "backend /api/health" "$API/api/health" '"bd":"ok"' || fallos=$((fallos + 1))
+          probar "backend /api/productos" "$API/api/productos?limit=1" || fallos=$((fallos + 1))
+
+          if [ "$fallos" -gt 0 ]; then
+            echo "::error::$fallos endpoint(s) fallaron tras los reintentos."
+            exit 1
+          fi
+          echo "Todos los endpoints respondieron 200."
+
+      - name: Abrir o actualizar issue de uptime
+        if: failure()
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const title = 'Uptime: sonda de disponibilidad fallando';
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              'La sonda de uptime falló tras tres intentos por endpoint.',
+              '',
+              `Run: ${runUrl}`,
+              '',
+              'Revisar `docs/runbooks/salud-en-rojo.md`. Si el fallo persiste, aplicar rollback o restauración según el runbook. No hay SLA ni guardia 24/7.'
+            ].join('\n');
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100
+            });
+            const existente = issues.find((i) => i.title === title);
+            if (existente) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existente.number,
+                body
+              });
+              core.info(`Comentario agregado al issue #${existente.number}`);
+            } else {
+              const { data: nuevo } = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body
+              });
+              core.info(`Issue #${nuevo.number} creado`);
+            }
+
+      - name: Cerrar issue si la salud volvió
+        if: success()
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const title = 'Uptime: sonda de disponibilidad fallando';
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100
+            });
+            const existente = issues.find((i) => i.title === title);
+            if (existente) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existente.number,
+                body: 'La sonda volvió a responder 200 en todos los endpoints. Se cierra automáticamente; revisar la causa si hubo un incidente.'
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existente.number,
+                state: 'closed'
+              });
+              core.info(`Issue #${existente.number} cerrado`);
+            } else {
+              core.info('No hay issue abierto de uptime.');
+            }

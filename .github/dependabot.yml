@@ -1,0 +1,131 @@
+# Dependabot — JADDA SPORTS (S08)
+#
+# Propuesta operativa: este archivo debe fusionarse a main para que GitHub lo
+# active. No se observaron PRs de Dependabot antes de este corte.
+#
+# Reglas:
+# - minor/patch se agrupan por capa para no inundar el repositorio;
+# - los cambios major quedan separados y requieren revisión humana;
+# - el móvil se actualiza con cuidado: Expo SDK 54 / RN 0.81 está EOL y un
+#   major puede romper la app. Revisar `npx expo install --check` y expo-doctor.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: America/Bogota
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    commit-message:
+      prefix: "chore(deps)"
+      include: scope
+    groups:
+      backend-menores:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:10"
+      timezone: America/Bogota
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    commit-message:
+      prefix: "chore(deps)"
+      include: scope
+    groups:
+      frontend-menores:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
+    directory: /movil
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:20"
+      timezone: America/Bogota
+    open-pull-requests-limit: 3
+    versioning-strategy: increase
+    commit-message:
+      prefix: "chore(deps-movil)"
+      include: scope
+    groups:
+      movil-menores:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
+    directory: /tests
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:30"
+      timezone: America/Bogota
+    open-pull-requests-limit: 3
+    versioning-strategy: increase
+    commit-message:
+      prefix: "chore(deps-tests)"
+      include: scope
+    groups:
+      tests-menores:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:40"
+      timezone: America/Bogota
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(ci)"
+      include: scope
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: docker
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:50"
+      timezone: America/Bogota
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(docker)"
+      include: scope
+
+  - package-ecosystem: docker
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Bogota
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(docker)"
+      include: scope

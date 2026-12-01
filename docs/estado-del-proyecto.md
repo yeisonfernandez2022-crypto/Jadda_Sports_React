@@ -1,6 +1,6 @@
 # Estado del proyecto — JADDA SPORTS
 
-> **Corte de calidad:** 2026-11-27 · **Alcance funcional:** el documento conserva abajo los snapshots históricos por corte; las cifras vigentes de pruebas y cobertura viven en §1.1.
+> **Corte de calidad:** 2026-11-27 · **Evidencia operativa:** 2026-12-01 · **Alcance funcional:** el documento conserva abajo los snapshots históricos por corte; las cifras vigentes de pruebas y cobertura viven en §1.1.
 > Este documento refleja lo que **realmente hace el código**, no lo que estaba planificado.
 
 ---
@@ -39,6 +39,20 @@ Los porcentajes por suite backend son RAW y no se suman entre sí; la cifra ofic
 La cobertura frontend no se re-midió el 2026-11-26 porque la corrida con cobertura chocó con un test flaky (`tests/frontend/admin/AdminNavbar.extra.test.tsx`, "refresca al recuperar el foco": esperaba 2 llamadas y recibió 3). La suite completa sí pasó en verde (855/855); la cifra 51.01/45.57/47.30/54.94 se conserva como última medición válida y los umbrales siguen activos.
 
 Los cortes del 13–15 de noviembre (354 unitarias / 132 integración / 168 frontend y fusión de 70.48 %) quedan como histórico en §6.a y en `docs/testing/pendiente-cobertura-80.md`.
+
+### 1.2 Actualización operativa — 2026-12-01
+
+| Evidencia | Resultado |
+|---|---|
+| CI de `main` | Run [`46714668799`](https://github.com/yeisonfernandez2022-crypto/Jadda_Sports_React/actions/runs/46714668799) sobre `ff242ba`: **10 jobs verdes + `e2e-smoke` legacy omitido** (6 min 45 s) |
+| Smoke público | Frontend **200** 12,98 s (frío) · `/health` **200** 32,49 s (frío) · `/api/health` **200** `bd:"ok"` 0,389 s · `/api/productos?limit=1` **200** 0,464 s |
+| Respaldo cifrado | GPG AES-256: **55.159 B** cifrado desde 228.824 B; SHA-256 `bd77e47f…def09d`; verificación de descifrado OK. **Passphrase temporal eliminada: el archivo del simulacro no es operativo** |
+| Restauración | **38/38 tablas** y **2.539/2.539 filas** idénticas; importación **1,42 s**; mismo operador (no independiente). La BD local no tiene `BANNERS`; el esquema de producción sí |
+| EOL | **MySQL 8.0** EOL 2026-04-30 y **React Native 0.81** EOL 2026-02-11 (ambos vencidos); Node 22 EOL 2027-04-30; `nginx:alpine` flotante (1.31.10) |
+| Móvil | **147 vulnerabilidades** de dependencias (11 low / 49 moderate / 84 high / 3 critical), principalmente tooling Expo |
+| Gate del bootcamp | **No ejecutado**: no hubo equipo instalador ni observador independiente |
+
+**Documentos nuevos:** [S06 — Seguridad y respaldo](entregables/entregable-s06-seguridad-y-respaldo.md) · [S07 — Pipeline y monitoreo](entregables/entregable-s07-pipeline-y-monitoreo.md) · [S08 — Mantenimiento, soporte y capacitación](entregables/entregable-s08-mantenimiento-soporte-y-capacitacion.md) · [S09 — Aceptación y entrega](entregables/entregable-s09-aceptacion-y-entrega.md). El plan v1.1 y el anexo operativo están enlazados desde [`docs/README.md`](README.md).
 
 ---
 
