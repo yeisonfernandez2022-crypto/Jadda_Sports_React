@@ -6,7 +6,7 @@
 # producción) — el nodo ocupaba RAM y Vite quedaba expuesto de más.
 
 # ─── Stage 1: build ───
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 
 WORKDIR /app
 
